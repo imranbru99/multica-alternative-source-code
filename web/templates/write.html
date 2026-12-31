@@ -1,0 +1,6 @@
+{{define "page"}}{{template "apptop" .}}{{if .Problem}}<div class="flash bad" role="alert">{{.Problem}}</div>{{end}}{{if and .Mine .Kinds}}<form method="post" action="/app/write" class="card form wide">{{with .Parent}}<p class="note" style="margin:0">Part of <a href="/app/issue/{{.key}}">{{.key}}</a> <bdi>{{.title}}</bdi></p><input type="hidden" name="parent" value="{{.key}}">{{end}}
+<label>Project<select name="project" required>{{template "opts" (dict "L" .Mine "V" .D.Project)}}</select></label>
+{{template "issuefields" (dict "D" .D "R" .)}}
+<label>State<select name="state"><option value="ready">Ready: the rules choose who does it</option><option value="backlog"{{if eq .D.State "backlog"}} selected{{end}}>Backlog: not now</option></select></label>
+<div class="row"><button class="btn">Write it</button><button class="btn ghost" name="more" value="1">Write it and the next one</button></div></form>{{else}}<div class="card"><p>You need a <a href="/app/projects">project</a> in which you may write and at least one <a href="/app/kinds">kind of issue</a>.</p></div>{{end}}{{template "js"}}
+{{template "append" .}}{{end}}

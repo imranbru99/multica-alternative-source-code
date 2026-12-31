@@ -1,0 +1,5 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><p class="note" style="margin:0">{{big .Total}} {{if eq .Total 1}}issue{{else}}issues{{end}}</p><div class="row"><a class="btn ghost" href="/app/list/export.csv{{if .Query}}?{{.Query}}{{end}}">Export CSV</a>{{if .C.Can "editor"}}<a class="btn" href="/app/write">Write an issue</a>{{end}}</div></div>
+{{template "filters" .}}{{template "news" .}}
+<div class="card scroll" data-live>{{if .Rows}}<table><tr><th>Key</th><th>Title</th><th>State</th><th>Kind</th><th>Priority</th><th>Who</th><th>Changed</th></tr>{{range .Rows}}{{template "row" .}}{{end}}</table>{{else}}<p class="empty">Nothing fits. Change the filters, or write the first issue.</p>{{end}}</div>
+<div class="row">{{if .Prev}}<a class="btn small ghost" href="?{{if .Query}}{{.Query}}&amp;{{end}}page={{.Prev}}">Before</a>{{end}}{{if .More}}<a class="btn small ghost" href="?{{if .Query}}{{.Query}}&amp;{{end}}page={{.Next}}">Next</a>{{end}}</div>{{template "js"}}
+{{template "append" .}}{{end}}
